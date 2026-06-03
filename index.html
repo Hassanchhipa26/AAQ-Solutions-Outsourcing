@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/logo.png" type="image/x-icon">
+    <title>A.A.Q Solution & Outsourcing</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/services.css">
+    <link rel="stylesheet" href="css/popup.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <!-- SIDEBAR NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <img src="assets/logo.png" alt="AAQ Logo">
+            <div class="nav-logo-text">
+                <strong>A.A.Q Solution</strong>
+                <span>& Outsourcing</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><span class="nav-section-label">Navigation</span></li>
+            <li><a href="#home"     class="nav-link active" onclick="closeNav()"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="#about"    class="nav-link"        onclick="closeNav()"><i class="fa-solid fa-circle-info"></i> About Us</a></li>
+            <li><a href="#services" class="nav-link"        onclick="closeNav()"><i class="fa-solid fa-briefcase"></i> Services</a></li>
+            <div class="nav-divider"></div>
+            <li><span class="nav-section-label">Actions</span></li>
+            <li><a class="nav-link" onclick="openPopup('bookingPopup');  closeNav()"><i class="fa-solid fa-calendar-check"></i> Book Event</a></li>
+            <li><a class="nav-link" onclick="openPopup('feedbackPopup'); closeNav()"><i class="fa-solid fa-comment-dots"></i> Feedback</a></li>
+            <li><a class="nav-link" onclick="openPopup('complaintPopup');closeNav()"><i class="fa-solid fa-triangle-exclamation"></i> Complaint</a></li>
+            <div class="nav-divider"></div>
+            <li><span class="nav-section-label">Connect</span></li>
+            <li><a href="https://wa.me/917600263704" target="_blank" class="nav-link contact-link" onclick="closeNav()"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a></li>
+            <li><a href="#" class="nav-link webapp-link" onclick="closeNav()"><i class="fa-brands fa-react"></i> Web App</a></li>
+        </ul>
+        <div class="nav-footer">© 2025 A.A.Q Solution & Outsourcing</div>
+    </nav>
+
+    <div class="overlay" id="overlay" onclick="closeNav()"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HERO -->
+        <section id="home" class="hero-section">
+            <div class="hero-text">
+                <div class="hero-eyebrow"><i class="fa-solid fa-star"></i> Professional Event Management</div>
+                <h1>A.A.Q Solution<br><em>&amp; Outsourcing</em></h1>
+                <p class="hero-sub">Premium event management, corporate staffing, live streaming &amp; VIP solutions across India.</p>
+                <div class="hero-actions">
+                    <a class="btn-primary" onclick="openPopup('bookingPopup')">
+                        <i class="fa-solid fa-calendar-check"></i> Book an Event
+                    </a>
+                    <a href="#services" class="btn-secondary">
+                        <i class="fa-solid fa-arrow-down"></i> Our Services
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Events Done</span></div>
+                    <div class="stat-item"><span class="stat-num">6+</span><span class="stat-label">Services</span></div>
+                    <div class="stat-item"><span class="stat-num">Pan India</span><span class="stat-label">Coverage</span></div>
+                    <div class="stat-item"><span class="stat-num">24/7</span><span class="stat-label">Support</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="about-section">
+            <div class="about-card">
+                <div class="section-eyebrow">About Us</div>
+                <h2>Who We Are</h2>
+                <p>A.A.Q Solutions &amp; Outsourcing provides professional event management, staffing, live streaming, corporate event support, religious program management and VIP event solutions across India. We bring your vision to life with precision and elegance.</p>
+            </div>
+            <div class="about-image">
+                <img src="assets/romve.png" alt="About AAQ Solutions">
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="services-section">
+            <div class="section-header">
+                <div class="section-eyebrow">What We Offer</div>
+                <h2>Our Services</h2>
+                <p>End-to-end professional solutions for every type of event across India.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <h3>Event Management</h3>
+                    <p>Professional event handling solutions from start to finish, tailored to your needs.</p>
+                    <span class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+                    <h3>Corporate Events</h3>
+                    <p>Premium corporate event services designed to reflect your brand's identity.</p>
+                    <span class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-mosque"></i></div>
+                    <h3>Religious Programs</h3>
+                    <p>Islamic &amp; social program management handled with care and respect.</p>
+                    <span class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-video"></i></div>
+                    <h3>Live Streaming</h3>
+                    <p>Professional streaming setup for any event size — flawless, every time.</p>
+                    <span class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-people-group"></i></div>
+                    <h3>Event Staffing</h3>
+                    <p>Trained crew &amp; volunteer support teams ready to manage your event.</p>
+                    <span class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-crown"></i></div>
+                    <h3>VIP Management</h3>
+                    <p>Luxury guest &amp; VIP support services delivering a world-class experience.</p>
+                    <span class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== POPUPS ===== -->
+
+    <!-- BOOKING POPUP -->
+    <div class="popup" id="bookingPopup">
+        <div class="popup-content">
+            <span class="close" onclick="closePopup('bookingPopup')"><i class="fa-solid fa-xmark"></i></span>
+            <div class="popup-header">
+                <div class="badge"><i class="fa-solid fa-calendar-check"></i> New Booking</div>
+                <h2>Book an Event</h2>
+                <p>Fill in the details and we'll get back to you shortly.</p>
+            </div>
+            <form id="bookingForm" autocomplete="off" data-type="booking">
+                <input type="hidden" name="access_key" value="9b5cc04c-6ace-4705-a117-806a2311dc21">
+                <input type="hidden" name="subject" value="">
+                <div class="field">
+                    <input type="text" name="Name" required placeholder=" ">
+                    <label>Full Name</label>
+                </div>
+                <div class="field">
+                    <input type="tel" name="number" required placeholder=" ">
+                    <label>Phone Number</label>
+                </div>
+                <div class="field">
+                    <input type="email" name="email" required placeholder=" ">
+                    <label>Email Address</label>
+                </div>
+                <select name="eventtype" required>
+                    <option value="">Select Event Type</option>
+                    <option>Meeting</option>
+                    <option>Seminar</option>
+                    <option>Live Streaming</option>
+                    <option>Religious Program</option>
+                    <option>Corporate Event</option>
+                    <option>Webinar</option>
+                </select>
+                <div class="field">
+                    <textarea name="message" placeholder=" "></textarea>
+                    <label>Event Details</label>
+                </div>
+                <button type="button" class="btn-submit" onclick="handleSubmit('bookingForm','bookingPopup')">
+                    Send Booking <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FEEDBACK POPUP -->
+    <div class="popup" id="feedbackPopup">
+        <div class="popup-content">
+            <span class="close" onclick="closePopup('feedbackPopup')"><i class="fa-solid fa-xmark"></i></span>
+            <div class="popup-header">
+                <div class="badge"><i class="fa-solid fa-comment-dots"></i> Share Feedback</div>
+                <h2>Your Feedback</h2>
+                <p>Your experience matters to us. Let us know how we did.</p>
+            </div>
+            <form id="feedbackForm" autocomplete="off" data-type="feedback">
+                <input type="hidden" name="access_key" value="9b5cc04c-6ace-4705-a117-806a2311dc21">
+                <input type="hidden" name="subject" value="">
+                <div class="field">
+                    <input type="text" name="Name" required placeholder=" ">
+                    <label>Full Name</label>
+                </div>
+                <div class="field">
+                    <input type="tel" name="number" required placeholder=" ">
+                    <label>Phone Number</label>
+                </div>
+                <div class="field">
+                    <input type="email" name="email" required placeholder=" ">
+                    <label>Email Address</label>
+                </div>
+                <select name="rating" required>
+                    <option value="">Rate Our Service</option>
+                    <option>⭐ Poor</option>
+                    <option>⭐⭐ Average</option>
+                    <option>⭐⭐⭐ Good</option>
+                    <option>⭐⭐⭐⭐ Very Good</option>
+                    <option>⭐⭐⭐⭐⭐ Excellent</option>
+                </select>
+                <div class="field">
+                    <textarea name="message" placeholder=" "></textarea>
+                    <label>Your Comments</label>
+                </div>
+                <button type="button" class="btn-submit" onclick="handleSubmit('feedbackForm','feedbackPopup')">
+                    Send Feedback <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- COMPLAINT POPUP -->
+    <div class="popup" id="complaintPopup">
+        <div class="popup-content">
+            <span class="close" onclick="closePopup('complaintPopup')"><i class="fa-solid fa-xmark"></i></span>
+            <div class="popup-header">
+                <div class="badge"><i class="fa-solid fa-triangle-exclamation"></i> Complaint</div>
+                <h2>File a Complaint</h2>
+                <p>We take all complaints seriously and will respond promptly.</p>
+            </div>
+            <form id="complaintForm" autocomplete="off" data-type="complaint">
+                <input type="hidden" name="access_key" value="9b5cc04c-6ace-4705-a117-806a2311dc21">
+                <input type="hidden" name="subject" value="">
+                <div class="field">
+                    <input type="text" name="Name" required placeholder=" ">
+                    <label>Full Name</label>
+                </div>
+                <div class="field">
+                    <input type="tel" name="number" required placeholder=" ">
+                    <label>Phone Number</label>
+                </div>
+                <div class="field">
+                    <input type="email" name="email" required placeholder=" ">
+                    <label>Email Address</label>
+                </div>
+                <select name="complainttype" required>
+                    <option value="">Complaint Type</option>
+                    <option>Service Issue</option>
+                    <option>Staff Behavior</option>
+                    <option>Event Quality</option>
+                    <option>Other</option>
+                </select>
+                <div class="field">
+                    <textarea name="message" placeholder=" "></textarea>
+                    <label>Describe Your Complaint</label>
+                </div>
+                <button type="button" class="btn-submit" onclick="handleSubmit('complaintForm','complaintPopup')">
+                    Submit Complaint <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

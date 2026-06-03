@@ -1,0 +1,206 @@
+/* popup.css — Popups & Forms */
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 16px;
+    backdrop-filter: blur(6px);
+}
+
+.popup-content {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--gold);
+    padding: 36px 32px 32px;
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.7);
+    animation: popIn 0.32s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.9) translateY(16px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* scrollbar */
+.popup-content::-webkit-scrollbar { width: 4px; }
+.popup-content::-webkit-scrollbar-track { background: transparent; }
+.popup-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.close {
+    position: absolute;
+    right: 18px; top: 18px;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: var(--trans);
+}
+
+.close:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: var(--border2);
+    color: var(--gold);
+    transform: rotate(90deg);
+}
+
+/* Popup header */
+.popup-header {
+    margin-bottom: 28px;
+    padding-right: 36px;
+}
+
+.popup-header .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-glow);
+    border: 1px solid var(--border2);
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.popup-header h2 {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.popup-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 300;
+}
+
+/* Floating label fields */
+.field {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 20px 14px 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: var(--font-body);
+    transition: var(--trans);
+    outline: none;
+    display: block;
+}
+
+.field input:focus,
+.field textarea:focus {
+    border-color: var(--gold);
+    background: var(--bg4);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+}
+
+.field label {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 13.5px;
+    color: var(--muted);
+    pointer-events: none;
+    transition: var(--trans);
+    font-weight: 400;
+}
+
+.field textarea ~ label { top: 18px; transform: none; }
+
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label,
+.field textarea:focus ~ label,
+.field textarea:not(:placeholder-shown) ~ label {
+    top: 8px;
+    transform: translateY(0);
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.field textarea {
+    height: 100px;
+    resize: vertical;
+    padding-top: 22px;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: var(--font-body);
+    outline: none;
+    transition: var(--trans);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a8499' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+}
+
+select:focus { border-color: var(--gold); background-color: var(--bg4); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+select option { background: #0e1420; color: var(--text); }
+
+/* Submit button */
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold);
+    color: #080c14;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: var(--trans);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.btn-submit:hover:not(:disabled) {
+    background: #dbb85a;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 28px rgba(201,168,76,0.35);
+}
+
+.btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }

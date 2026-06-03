@@ -1,0 +1,39 @@
+/* responsive.css */
+
+@media (max-width: 1024px) {
+    :root { --nav-width: 240px; }
+    .hero-section, .about-section, .services-section { padding-left: 40px; padding-right: 40px; }
+}
+
+@media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .navbar { transform: translateX(-100%); z-index: 1000; }
+    .navbar.open { transform: translateX(0); }
+    .overlay { display: block; pointer-events: none; }
+    .overlay.show { pointer-events: auto; }
+    .main-content { margin-left: 0; }
+
+    .hero-section { padding: 90px 24px 60px; }
+    .hero-text h1 { font-size: 2.2rem; letter-spacing: -0.5px; }
+    .hero-stats { gap: 28px; }
+    .stat-num { font-size: 1.5rem; }
+
+    .about-section { padding: 64px 24px; flex-direction: column; gap: 40px; }
+    .about-card h2 { font-size: 1.8rem; }
+    .about-image::before { display: none; }
+
+    .services-section { padding: 64px 24px; }
+    .services-grid { grid-template-columns: 1fr; gap: 14px; }
+
+    .popup-content { padding: 28px 20px 24px; }
+}
+
+@media (max-width: 420px) {
+    .hero-text h1 { font-size: 1.8rem; }
+    .hero-actions { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+}
+
+@media (min-width: 1400px) {
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+}

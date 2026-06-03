@@ -1,0 +1,42 @@
+/* reset.css — Base Reset & CSS Variables */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+    --nav-width: 270px;
+    --gold:      #c9a84c;
+    --gold-dim:  #a8893a;
+    --gold-glow: rgba(201,168,76,0.18);
+    --bg:        #080c14;
+    --bg2:       #0e1420;
+    --bg3:       #141c2e;
+    --bg4:       #1a2438;
+    --surface:   rgba(255,255,255,0.04);
+    --border:    rgba(255,255,255,0.07);
+    --border2:   rgba(201,168,76,0.25);
+    --white:     #ffffff;
+    --text:      #e8ecf4;
+    --muted:     #7a8499;
+    --radius:    14px;
+    --radius-lg: 20px;
+    --shadow:    0 8px 32px rgba(0,0,0,0.5);
+    --font-head: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+    --trans:     all 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
