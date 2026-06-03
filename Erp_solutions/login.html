@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAQ ERP — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --gold:#c9a84c;
+  --gold-dim:rgba(201,168,76,0.15);
+  --gold-border:rgba(201,168,76,0.3);
+  --bg:#07090f;
+  --bg2:#0d1117;
+  --bg3:#131a24;
+  --text:#e8ecf4;
+  --muted:#5a6478;
+  --font-head:'Playfair Display',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+}
+
+/* Animated background */
+.bg-grid{
+  position:fixed;inset:0;
+  background-image:radial-gradient(rgba(201,168,76,0.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+
+.bg-glow{
+  position:fixed;
+  width:600px;height:600px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 70%);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  animation:pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  50%{transform:translate(-50%,-50%) scale(1.15);opacity:0.7}
+}
+
+/* Main card */
+.login-wrapper{
+  position:relative;z-index:1;
+  width:100%;max-width:440px;
+  padding:16px;
+  animation:fadeUp 0.7s ease both;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.login-card{
+  background:var(--bg2);
+  border:1px solid rgba(255,255,255,0.06);
+  border-top:2px solid var(--gold);
+  border-radius:20px;
+  padding:40px 36px 36px;
+  box-shadow:0 32px 80px rgba(0,0,0,0.6);
+}
+
+/* Logo area */
+.login-logo{
+  text-align:center;
+  margin-bottom:32px;
+}
+
+.logo-icon{
+  width:64px;height:64px;
+  background:var(--gold-dim);
+  border:1px solid var(--gold-border);
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 14px;
+  font-size:26px;color:var(--gold);
+}
+
+.login-logo h1{
+  font-family:var(--font-head);
+  font-size:1.6rem;font-weight:800;
+  color:#fff;letter-spacing:-0.5px;
+}
+
+.login-logo p{
+  font-size:12px;color:var(--muted);
+  letter-spacing:1.5px;text-transform:uppercase;
+  margin-top:4px;font-weight:500;
+}
+
+/* Tab switcher */
+.tab-switcher{
+  display:flex;
+  background:var(--bg3);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:10px;
+  padding:4px;
+  margin-bottom:28px;
+  gap:4px;
+}
+
+.tab-btn{
+  flex:1;
+  padding:10px;
+  border:none;
+  border-radius:7px;
+  background:transparent;
+  color:var(--muted);
+  font-family:var(--font-body);
+  font-size:13px;font-weight:600;
+  cursor:pointer;
+  transition:all 0.25s ease;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  letter-spacing:0.3px;
+}
+
+.tab-btn.active{
+  background:var(--gold);
+  color:#07090f;
+  box-shadow:0 4px 14px rgba(201,168,76,0.3);
+}
+
+.tab-btn i{font-size:14px;}
+
+/* Form */
+.form-group{
+  position:relative;
+  margin-bottom:18px;
+}
+
+.form-group input{
+  width:100%;
+  padding:15px 14px 15px 44px;
+  background:var(--bg3);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:10px;
+  color:var(--text);
+  font-size:14px;
+  font-family:var(--font-body);
+  outline:none;
+  transition:all 0.25s ease;
+}
+
+.form-group input::placeholder{color:var(--muted);}
+
+.form-group input:focus{
+  border-color:var(--gold);
+  background:#131a24;
+  box-shadow:0 0 0 3px rgba(201,168,76,0.1);
+}
+
+.form-group .icon{
+  position:absolute;
+  left:14px;top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);font-size:15px;
+  transition:color 0.25s;
+  pointer-events:none;
+}
+
+.form-group input:focus ~ .icon,
+.form-group:focus-within .icon{color:var(--gold);}
+
+.toggle-pass{
+  position:absolute;right:14px;top:50%;
+  transform:translateY(-50%);
+  background:none;border:none;
+  color:var(--muted);cursor:pointer;
+  font-size:14px;transition:color 0.2s;
+  padding:0;
+}
+.toggle-pass:hover{color:var(--gold);}
+
+/* Default credentials hint */
+.creds-hint{
+  background:rgba(201,168,76,0.06);
+  border:1px solid var(--gold-border);
+  border-radius:8px;
+  padding:10px 14px;
+  margin-bottom:20px;
+  font-size:12px;
+  color:rgba(201,168,76,0.8);
+  line-height:1.6;
+}
+
+.creds-hint strong{color:var(--gold);display:block;margin-bottom:2px;font-size:11px;letter-spacing:1px;text-transform:uppercase;}
+
+/* Submit */
+.btn-login{
+  width:100%;padding:15px;
+  background:var(--gold);
+  color:#07090f;
+  border:none;border-radius:10px;
+  font-family:var(--font-body);
+  font-size:14px;font-weight:700;
+  cursor:pointer;
+  letter-spacing:0.8px;text-transform:uppercase;
+  transition:all 0.25s ease;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:4px;
+}
+
+.btn-login:hover{
+  background:#dbb85a;
+  transform:translateY(-1px);
+  box-shadow:0 8px 24px rgba(201,168,76,0.35);
+}
+
+.btn-login:active{transform:translateY(0);}
+
+/* Error message */
+.error-msg{
+  display:none;
+  background:rgba(239,68,68,0.1);
+  border:1px solid rgba(239,68,68,0.3);
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:13px;
+  color:#f87171;
+  margin-bottom:16px;
+  text-align:center;
+}
+
+.error-msg.show{display:block;animation:shake 0.4s ease;}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%,60%{transform:translateX(-6px)}
+  40%,80%{transform:translateX(6px)}
+}
+
+/* Footer */
+.login-footer{
+  text-align:center;
+  margin-top:24px;
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:0.5px;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <div class="login-logo">
+      <div class="logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <h1>AAQ ERP System</h1>
+      <p>Professional Staff & Event Portal</p>
+    </div>
+
+    <!-- Tab Switcher -->
+    <div class="tab-switcher">
+      <button class="tab-btn active" id="adminTab" onclick="switchTab('admin')">
+        <i class="fa-solid fa-user-tie"></i> Admin
+      </button>
+      <button class="tab-btn" id="staffTab" onclick="switchTab('staff')">
+        <i class="fa-solid fa-id-badge"></i> Staff
+      </button>
+    </div>
+
+    <!-- Error -->
+    <div class="error-msg" id="errorMsg">
+      <i class="fa-solid fa-circle-exclamation"></i> Invalid credentials. Please try again.
+    </div>
+
+    <!-- Form -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
+
+      <!-- Admin hint -->
+      <div class="creds-hint" id="adminHint">
+        <strong>🔐 Default Admin Login</strong>
+        Username: <b>admin</b> &nbsp;|&nbsp; Password: <b>admin123</b>
+      </div>
+
+      <!-- Staff hint -->
+      <div class="creds-hint" id="staffHint" style="display:none">
+        <strong>👤 Staff Login</strong>
+        Use your Staff ID &amp; password set by admin.
+      </div>
+
+      <div class="form-group">
+        <input type="text" id="username" placeholder="Username / Staff ID" required autocomplete="off">
+        <i class="fa-solid fa-user icon"></i>
+      </div>
+
+      <div class="form-group">
+        <input type="password" id="password" placeholder="Password" required>
+        <i class="fa-solid fa-lock icon"></i>
+        <button type="button" class="toggle-pass" onclick="togglePassword()">
+          <i class="fa-solid fa-eye" id="eyeIcon"></i>
+        </button>
+      </div>
+
+      <button type="submit" class="btn-login">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+      </button>
+    </form>
+
+    <div class="login-footer">© 2025 A.A.Q Solution & Outsourcing</div>
+  </div>
+</div>
+
+<script>
+// ── Default Admin Credentials ──
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'admin123';
+
+let currentRole = 'admin';
+
+function switchTab(role) {
+  currentRole = role;
+  document.getElementById('adminTab').classList.toggle('active', role === 'admin');
+  document.getElementById('staffTab').classList.toggle('active', role === 'staff');
+  document.getElementById('adminHint').style.display = role === 'admin' ? 'block' : 'none';
+  document.getElementById('staffHint').style.display = role === 'staff' ? 'block' : 'none';
+  document.getElementById('errorMsg').classList.remove('show');
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+  document.getElementById('username').placeholder = role === 'admin' ? 'Admin Username' : 'Staff ID or Email';
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value.trim();
+  const err  = document.getElementById('errorMsg');
+  err.classList.remove('show');
+
+  if (currentRole === 'admin') {
+    if (user === ADMIN_USER && pass === ADMIN_PASS) {
+      localStorage.setItem('aaq_role', 'admin');
+      localStorage.setItem('aaq_user', 'Administrator');
+      window.location.href = 'admin-dashboard.html';
+    } else {
+      err.classList.add('show');
+    }
+
+  } else {
+    // Staff login — check localStorage staff list
+    const staffList = JSON.parse(localStorage.getItem('aaq_staff') || '[]');
+    const found = staffList.find(s =>
+      (s.id === user || s.email === user) && s.password === pass && s.status === 'Active'
+    );
+    if (found) {
+      localStorage.setItem('aaq_role', 'staff');
+      localStorage.setItem('aaq_user', found.name);
+      localStorage.setItem('aaq_staff_id', found.id);
+      window.location.href = 'staff-dashboard.html';
+    } else {
+      err.classList.add('show');
+    }
+  }
+}
+
+function togglePassword() {
+  const input = document.getElementById('password');
+  const icon  = document.getElementById('eyeIcon');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.className = 'fa-solid fa-eye-slash';
+  } else {
+    input.type = 'password';
+    icon.className = 'fa-solid fa-eye';
+  }
+}
+
+// If already logged in, redirect
+const role = localStorage.getItem('aaq_role');
+if (role === 'admin') window.location.href = 'admin-dashboard.html';
+if (role === 'staff') window.location.href = 'staff-dashboard.html';
+</script>
+</body>
+</html>
